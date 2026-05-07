@@ -1,0 +1,235 @@
+/* --- 1. VARIÁVEIS E CONFIGURAÇÕES GERAIS --- */
+:root {
+    --cor-fundo-principal: #fdfaf6;
+    --cor-fundo-secundario: #f5f0e9;
+    --cor-marrom-principal: #8d6e63;
+    --cor-marrom-claro: #a1887f;
+    --cor-texto-escuro: #4e342e;
+    --cor-texto-medio: #6d4c41;
+    --cor-gradiente-hero-inicio: rgba(0, 0, 0, 0.7);
+    --cor-gradiente-hero-fim: rgba(78, 52, 46, 0.7);
+    --fonte-titulo: 'Cormorant Garamond', serif;
+    --fonte-texto: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fonte-texto);
+    color: var(--cor-texto-escuro);
+    background-color: var(--cor-fundo-principal);
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- 2. TIPOGRAFIA --- */
+h1, h2, h3 {
+    font-family: var(--fonte-titulo);
+    color: var(--cor-texto-escuro);
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 1.6em;
+    margin-bottom: 10px;
+}
+
+section {
+    padding: 100px 0;
+    overflow: hidden;
+}
+
+/* --- 3. HEADER E NAVEGAÇÃO --- */
+.header {
+    background-color: rgba(253, 250, 246, 0.9);
+    padding: 15px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(141, 110, 99, 0.2);
+    transition: all 0.3s ease;
+}
+
+    .header .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+/* Logo e Animações */
+.logo {
+    animation: floatAnimation 3s ease-in-out infinite;
+    transition: transform 0.5s ease;
+}
+
+    .logo img {
+        max-height: 80px;
+        transition: all 0.5s ease;
+        opacity: 0.9;
+        filter: drop-shadow(0 0 5px rgba(141, 110, 99, 0.4));
+    }
+
+    /* Estado Expandido do Logo (se disparado por JS) */
+    .logo.logo-grande {
+        animation-play-state: paused;
+    }
+
+        .logo.logo-grande img {
+            max-height: 200px;
+            opacity: 1;
+        }
+
+/* Menu de Navegação */
+.nav-menu ul {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+    transition: gap 0.5s ease;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--cor-texto-escuro);
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 5px;
+    transition: font-size 0.5s ease;
+    white-space: nowrap;
+}
+
+    .nav-menu a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: var(--cor-marrom-principal);
+        transition: width 0.4s ease;
+    }
+
+    .nav-menu a:hover::after {
+        width: 100%;
+    }
+
+/* --- 4. SEÇÃO HERO --- */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 100vh;
+    background: linear-gradient(var(--cor-gradiente-hero-inicio), var(--cor-gradiente-hero-fim)), url('sua-imagem.jpg') center/cover fixed;
+}
+
+    .hero h1 {
+        font-size: 3.5em;
+        color: #fff;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+    }
+
+    .hero p {
+        color: rgba(255,255,255,0.9);
+        margin-bottom: 40px;
+    }
+
+.cta-button {
+    display: inline-block;
+    background: linear-gradient(45deg, var(--cor-marrom-principal), var(--cor-marrom-claro));
+    color: #fff;
+    padding: 15px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 25px rgba(141, 110, 99, 0.4);
+}
+
+    .cta-button:hover {
+        transform: scale(1.05) translateY(-5px);
+    }
+
+/* --- 5. COMPONENTES (GRIDS E CARDS) --- */
+.beneficios-grid, .terapias-grid, .depoimentos-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.beneficio-card, .terapia-card, .depoimento-card {
+    background-color: var(--cor-fundo-secundario);
+    padding: 40px;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+    .beneficio-card:hover, .terapia-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+/* --- 6. ANIMAÇÕES E EFEITOS --- */
+@keyframes floatAnimation {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+    .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+/* --- 7. RESPONSIVIDADE --- */
+@media (max-width: 900px) {
+    .beneficios-grid, .terapias-grid, .depoimentos-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    h2 {
+        font-size: 2.5em;
+    }
+
+    .nav-menu {
+        display: none;
+    }
+    /* Esconde menu no mobile para usar hambúrguer futuramente */
+    .header .container {
+        justify-content: space-between;
+    }
+
+    .sobre-img img {
+        width: 100%;
+        height: auto;
+    }
+}

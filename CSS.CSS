@@ -1,0 +1,71 @@
+/* --- HEADER --- */
+.header {
+    background-color: rgba(253, 250, 246, 0.9);
+    padding: 10px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(141, 110, 99, 0.2);
+}
+
+.header .container {
+    display: flex;
+    justify-content: center; /* CENTRALIZA TUDO */
+    align-items: center;
+    gap: 40px;  /* Espaço entre logo e menu */
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    max-height: 80px;
+    transition: 0.3s ease;
+}
+
+/* MENU */
+.nav-menu ul {
+    list-style: none;
+    display: flex;
+    justify-content: center; /* CENTRALIZA O MENU */
+    gap: 35px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--cor-texto-escuro);
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+/* EFEITO HOVER */
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--cor-marrom-principal);
+    transition: width 0.4s ease;
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    .header .container {
+        justify-content: space-between; /* Volta ao modo normal no celular */
+    }
+
+    .nav-menu {
+        display: none;
+    }
+}

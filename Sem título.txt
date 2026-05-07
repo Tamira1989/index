@@ -1,0 +1,17 @@
+ 
+*Produto
+id
+descrição 
+nome
+data
+valor 
+ativo seria tinindi (0-1) ligado ou desligado ( ativo ou inativo ) 
+estoque 
+
+
+*Imagem 
+id imagem 
+data de cadastro da imagem 
+id do produto 
+
+

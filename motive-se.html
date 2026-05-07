@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motive-se | Luciana Mamede</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS E CORES (TEMA MARROM E BEGE) --- */
+        :root {
+            /* Paleta Bege e Marrom */
+            --cor-fundo-principal: #fdfaf6;
+            --cor-fundo-secundario: #f5f0e9;
+            --cor-marrom-principal: #8d6e63;
+            --cor-marrom-claro: #a1887f;
+            --cor-texto-escuro: #4e342e;
+            --cor-texto-medio: #6d4c41;
+            
+            --cor-gradiente-hero-inicio: rgba(0, 0, 0, 0.7); 
+            --cor-gradiente-hero-fim: rgba(78, 52, 46, 0.7); 
+
+            --fonte-titulo: 'Cormorant Garamond', serif;
+            --fonte-texto: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fonte-texto);
+            color: var(--cor-texto-escuro); 
+            background-color: var(--cor-fundo-principal);
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+           font-family: var(--fonte-titulo);
+           color: var(--cor-texto-escuro); 
+           font-weight: 700;
+           font-size: 3.5em; 
+           margin-bottom: 20px;
+        }
+        
+        section {
+            padding: 100px 0;
+            overflow: hidden;
+        }
+        
+        /* --- Animação Fade-In --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HEADER --- */
+        .header {
+            background-color: rgba(253, 250, 246, 0.9); 
+            padding: 10px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(141, 110, 99, 0.2); 
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center; 
+            flex-wrap: wrap; 
+            gap: 10px;
+        }
+
+        .logo {
+            animation: floatAnimation 3s ease-in-out infinite; /* EFEITO DE FLUTUAÇÃO */
+            transition: all 0.5s ease;
+            display: block;
+            cursor: pointer;
+            min-width: 150px; 
+        }
+
+        .logo img {
+            max-height: 80px;
+            transition: all 0.5s ease;
+            opacity: 0.9; 
+            filter: drop-shadow(0 0 5px rgba(141, 110, 99, 0.4)); 
+            display: block;
+        }
+        
+        .logo:hover img { /* EFEITO ZOOM AO PASSAR O MOUSE */
+            transform: scale(1.05);
+            opacity: 1;
+            filter: drop-shadow(0 0 8px rgba(141, 110, 99, 0.7)); 
+        }
+
+        /* --- LOGO GRANDE (CLIQUE) --- */
+        .logo.logo-grande {
+            animation-play-state: paused; /* Pausa a flutuação quando grande */
+            margin: 10px auto;
+        }
+        .logo.logo-grande img {
+            max-height: 250px; /* O logo cresce bastante ao clicar */
+            filter: drop-shadow(0 0 15px rgba(141, 110, 99, 0.8)); 
+        }
+
+
+        .nav-menu ul {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--cor-texto-escuro); 
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 5px;
+            white-space: nowrap; 
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--cor-marrom-principal);
+            transition: width 0.4s ease;
+        }
+        
+        /* Destaque para link ativo e hover */
+        .nav-menu a:hover::after, .nav-menu li.ativo a::after { 
+            width: 100%;
+        }
+        .nav-menu li.ativo a {
+            color: var(--cor-marrom-principal);
+            font-weight: 600;
+        }
+
+        /* --- ESTILO DA SEÇÃO MOTIVE-SE --- */
+        #motive-se {
+            background-color: var(--cor-marrom-principal);
+            text-align: center;
+            padding-top: 150px; 
+            padding-bottom: 150px; /* Ajuda a dimensionar corretamente sem 100vh */
+        }
+        #motive-se h2 {
+            color: #fff; 
+            margin-bottom: 40px; 
+        }
+        #motive-se .frase-texto {
+            font-family: var(--fonte-titulo);
+            font-size: 2.4em;
+            font-style: italic;
+            font-weight: 600;
+            line-height: 1.4;
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+            color: #fff;
+            min-height: 1.4em; 
+            transition: opacity 0.3s ease;
+        }
+        #motive-se .frase-autor {
+            font-family: var(--fonte-texto);
+            font-size: 1.1em;
+            color: rgba(255, 255, 255, 0.85);
+            min-height: 1.1em;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: var(--cor-fundo-secundario); 
+            text-align: center;
+            padding: 50px 20px;
+        }
+        
+        .social-links a {
+            color: var(--cor-texto-escuro); 
+            font-size: 2em;
+            margin: 0 15px;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--cor-marrom-principal);
+            transform: translateY(-5px);
+        }
+
+        .footer p {
+            margin-top: 25px;
+            color: var(--cor-texto-medio); 
+            font-size: 0.9em;
+        }
+        
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            h2 { font-size: 2.5em !important; }
+            #motive-se .frase-texto {
+                font-size: 1.8em;
+            }
+            .nav-menu {
+                display: none; 
+            }
+        }
+
+        /* Definição da Animação Flutuante */
+        @keyframes floatAnimation {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="logo/marron trans.png" alt="Logo Luciana Mamede">
+            </a>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li> 
+                    <li><a href="sobre.html">Sobre Mim</a></li>
+                    <li><a href="jornada.html">A Jornada</a></li>
+                    <li><a href="servicos.html">Serviços</a></li> 
+                    <li><a href="depoimentos.html">Depoimentos</a></li>
+                    <li class="ativo"><a href="motive-se.html" id="link-motive-se">Motive-se</a></li> <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="motive-se">
+            <div class="container fade-in">
+                <h2>Motive-se</h2>
+                
+                <p class="frase-texto" id="frase-do-dia">Carregando...</p>
+                <p class="frase-autor" id="autor-da-frase"></p>
+                
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.instagram.com/terapeuta.lumamede/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/5511980197788" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p>&copy; 2025 Luciana Mamede | Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Script de Animação (fade-in)
+        const fadeInElements = document.querySelectorAll('.fade-in');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.2 
+        });
+
+        fadeInElements.forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+    <script>
+        // Lógica de Logo Grande (Clique) - MANTÉM O EFEITO DE EXPANSÃO E PAUSA A FLUTUAÇÃO
+        document.querySelector('.logo').addEventListener('click', function(e) {
+             e.preventDefault(); 
+             this.classList.toggle('logo-grande');
+        });
+    </script>
+    
+    <script>
+        // Banco de Frases Motivacionais 
+        const frasesMotivacionais = [
+          "Acredite em si mesma e no poder que há dentro de você.",
+          "Toda cura começa com o amor-próprio.",
+          "Você é mais forte do que imagina e mais capaz do que acredita.",
+          "Cada passo, por menor que seja, é progresso.",
+          "Quando você se acolhe, o mundo se torna mais leve.",
+          "Permita-se recomeçar, quantas vezes forem necessárias.",
+          "A transformação começa no momento em que você se escuta.",
+          "Sua vulnerabilidade é a sua maior força.",
+          "O autoconhecimento é o caminho da libertação.",
+          "Seja gentil consigo mesma, você está aprendendo.",
+          "Confie no processo, mesmo quando não entender o caminho.",
+          "A paz interior nasce da aceitação do que é.",
+          "Você não precisa ser perfeita, só verdadeira.",
+          "Respire fundo. Tudo o que é seu encontrará o caminho até você.",
+          "Floresça onde a vida te plantar.",
+          "Amar a si mesma é o primeiro passo para curar o mundo.",
+          "Você é luz, mesmo nos dias nublados.",
+          "A cada amanhecer, uma nova chance de ser feliz.",
+          "O universo recompensa quem se permite crescer.",
+          "Ouça sua intuição: ela é a voz da sua alma.",
+          "Acalme o coração. Tudo acontece no tempo certo.",
+          "A leveza vem quando você solta o que não controla.",
+          "Ser forte é continuar mesmo quando o medo grita mais alto.",
+          "Transforme dor em sabedoria, não em resistência.",
+          "Sua jornada é única. Honre cada passo.",
+          "Quando você muda por dentro, tudo muda por fora.",
+          "Você é suficiente, exatamente como é.",
+          "Nada floresce sem paciência e cuidado.",
+          "Seja sua própria cura.",
+          "O amor próprio é o solo onde nascem todas as virtudes.",
+          "O que você busca também está te procurando.",
+          "Não há cura sem coragem de olhar para dentro.",
+          "Celebre suas pequenas vitórias, elas constroem grandes mudanças.",
+          "A beleza da vida está em recomeçar sem medo.",
+          "Permita-se sentir, pois sentir é viver de verdade.",
+          "Agradeça mais, preocupe-se menos.",
+          "Siga com fé, mesmo sem enxergar o caminho.",
+          "Você é o lar onde a sua alma habita. Cuide bem dele.",
+          "Liberte-se do que pesa para que possa voar.",
+          "Nada é mais poderoso do que uma mente em paz.",
+          "A cura acontece quando o amor encontra a dor.",
+          "Você é feita de força, luz e recomeços.",
+          "Não se apresse. Até as flores precisam do tempo certo para desabrochar.",
+          "Acredite no poder da transformação interior.",
+          "Sua energia atrai o que você acredita merecer.",
+          "Tudo o que você enfrenta está te preparando para algo maior.",
+          "O perdão é o remédio da alma cansada.",
+          "Ser feliz é escolher ver beleza até nas imperfeições.",
+          "Você é o milagre que estava esperando.",
+          "Não existe cura sem amor por si mesma.",
+          "Pare de se comparar. Sua jornada é só sua.",
+          "Aprenda a se ouvir: sua alma sabe o caminho.",
+          "Gratidão transforma o comum em extraordinário.",
+          "Permita que o amor seja o seu guia.",
+          "Você não é o que aconteceu com você. É o que escolhe se tornar.",
+          "Tudo o que é verdadeiro floresce sem esforço.",
+          "Ame-se o suficiente para não se contentar com menos do que merece.",
+          "As respostas que você busca estão dentro de você.",
+          "Solte o passado, ele não define o seu futuro.",
+          "A fé é a ponte entre o que é e o que pode ser.",
+          "Brilhe, mesmo quando ninguém estiver olhando.",
+          "Você nasceu para ser luz, não sombra.",
+          "A cura começa quando você decide parar de se ferir.",
+          "Não existe erro, apenas aprendizado.",
+          "Seja paciente com o seu processo. Tudo tem um tempo.",
+          "Você é uma história linda em construção.",
+          "Sinta orgulho de quem você está se tornando.",
+          "Ame o seu processo tanto quanto o seu destino.",
+          "Recomeçar é um ato de coragem e fé.",
+          "O amor próprio é a base de todas as outras formas de amor.",
+          "Você não precisa ter tudo sob controle para ter paz.",
+          "Siga o seu coração, ele conhece o caminho da cura.",
+          "A alma encontra descanso quando você se aceita por inteiro.",
+          "Cada desafio é uma oportunidade de crescimento.",
+          "Você não precisa provar nada, só ser você.",
+          "A serenidade vem quando você escolhe confiar.",
+          "Seja luz, mesmo nas sombras da dúvida.",
+          "A autenticidade é a forma mais pura de liberdade.",
+          "Não existe caminho errado quando se aprende com ele.",
+          "Você é a sua melhor versão a cada novo dia.",
+          "O amor cura tudo o que o medo tenta destruir.",
+          "Aprenda a se acolher como acolheria quem ama.",
+          "A vida te dá novas chances todos os dia.",
+          "Sinta orgulho de ter chegado até aqui.",
+          "Você é digna de tudo o que sonha.",
+          "A energia que você emana cria o mundo ao seu redor.",
+          "Nada é mais belo do que uma mulher em paz consigo mesma.",
+          "A vida é mais leve quando vivida com propósito.",
+          "Permita-se ser um trabalho em andamento.",
+          "A cura não é linear, mas é possível.",
+          "Ouça o silêncio, ele fala mais do que mil palavras.",
+          "Seja a mulher que você precisava quando era menina.",
+          "O amor próprio é o início da liberdade emocional.",
+          "Tudo o que é verdadeiro traz paz.",
+          "Você está exatamente onde precisa estar para evoluir.",
+          "A gratidão abre portas que a dúvida fecha.",
+          "Não tenha medo de brilhar — o mundo precisa da sua luz.",
+          "A alma floresce quando você escolhe se amar.",
+          "Você merece uma vida leve e com significado.",
+          "Transforme-se com amor, não com pressa."
+        ];
+
+        // Função para sortear e exibir a frase
+        function sortearNovaFrase() {
+            try {
+                const frases = frasesMotivacionais; 
+                const indiceAleatorio = Math.floor(Math.random() * frases.length);
+                const fraseSorteada = frases[indiceAleatorio];
+
+                const elementoFrase = document.getElementById("frase-do-dia");
+                const elementoAutor = document.getElementById("autor-da-frase");
+
+                // Adiciona um pequeno efeito de fade out/in na troca
+                elementoFrase.style.opacity = 0;
+                setTimeout(() => {
+                    elementoFrase.textContent = '"' + fraseSorteada + '"'; 
+                    elementoAutor.textContent = ""; // Sem autor
+                    elementoFrase.style.opacity = 1;
+                }, 300); // Aguarda 300ms (tempo da transição CSS)
+
+            } catch (e) {
+                console.error("Erro ao carregar frases: ", e);
+                document.getElementById("frase-do-dia").textContent = '"Bem-vindo(a) à sua jornada de transformação."';
+            }
+        }
+
+        // Chama a função when a página carrega
+        window.onload = function() {
+            sortearNovaFrase(); 
+        };
+
+        // Adiciona evento para sortear nova frase ao clicar no link 'Motive-se'
+        document.getElementById("link-motive-se").addEventListener('click', function(e) {
+            e.preventDefault(); 
+            sortearNovaFrase();
+        });
+    </script>
+</body>
+</html>

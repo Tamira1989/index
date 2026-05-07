@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Mim | Luciana Mamede</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* [COLE AQUI TODO O CÓDIGO CSS ORIGINAL] */
+        :root {
+            --cor-fundo-principal: #fdfaf6;
+            --cor-fundo-secundario: #f5f0e9;
+            --cor-marrom-principal: #8d6e63;
+            --cor-marrom-claro: #a1887f;
+            --cor-texto-escuro: #4e342e;
+            --cor-texto-medio: #6d4c41;
+            --cor-gradiente-hero-inicio: rgba(0, 0, 0, 0.7);
+            --cor-gradiente-hero-fim: rgba(78, 52, 46, 0.7);
+            --fonte-titulo: 'Cormorant Garamond', serif;
+            --fonte-texto: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fonte-texto);
+            color: var(--cor-texto-escuro); 
+            background-color: var(--cor-fundo-principal);
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--fonte-titulo);
+            color: var(--cor-texto-escuro); 
+            font-weight: 700;
+        }
+        
+        h2 {
+           font-size: 3.5em; 
+           margin-bottom: 20px;
+        }
+
+        section {
+            padding: 100px 0;
+            overflow: hidden;
+        }
+
+        /* -- fade-in -- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* HEADER */
+        .header {
+            background-color: rgba(253, 250, 246, 0.9); 
+            padding: 10px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(141, 110, 99, 0.2); 
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center; 
+            flex-wrap: wrap; 
+            gap: 10px;
+        }
+
+        .logo {
+            animation: floatAnimation 3s ease-in-out infinite;
+            transition: all 0.5s ease;
+            display: block;
+            cursor: pointer;
+            min-width: 150px; 
+        }
+
+        .logo img {
+            max-height: 80px;
+            transition: all 0.5s ease;
+            opacity: 0.9; 
+            filter: drop-shadow(0 0 5px rgba(141, 110, 99, 0.4)); 
+            display: block;
+        }
+
+        /* -- LOGO MAIOR NO CLIQUE -- */
+        .logo.logo-grande img {
+            max-height: 250px;
+            filter: drop-shadow(0 0 15px rgba(141, 110, 99, 0.8)); 
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--cor-texto-escuro);
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-menu li.ativo a {
+            color: var(--cor-marrom-principal);
+            font-weight: 600;
+        }
+
+        /* --- SOBRE MIM --- */
+        #sobre {
+            background-color: var(--cor-fundo-secundario);
+            padding-top: 150px;
+            min-height: 100vh;
+        }
+
+        #sobre .container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            position: relative;
+        }
+
+        .sobre-img img {
+            width: 380px;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .sobre-texto {
+            text-align: center; /* ⭐ CENTRALIZAÇÃO ADICIONADA AQUI ⭐ */
+        }
+
+        .sobre-texto p {
+            color: var(--cor-texto-medio);
+        }
+
+        /* botão */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--cor-marrom-principal), var(--cor-marrom-claro));
+            color: #fff; 
+            padding: 15px 35px; 
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            #sobre .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .sobre-img img {
+                width: 280px;
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="logo/marron trans.png" alt="Logo Luciana Mamede">
+            </a>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html">Home</a></li> 
+                    <li class="ativo"><a href="sobre.html">Sobre Mim</a></li>
+                    <li><a href="jornada.html">A Jornada</a></li>
+                    <li><a href="servicos.html">Serviços</a></li>
+                    <li><a href="depoimentos.html">Depoimentos</a></li>
+                    <li><a href="motive-se.html">Motive-se</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="sobre">
+            <div class="container">
+                
+                <div class="sobre-img fade-in">
+                    <img src="img/luciana1.jpg.jpeg" alt="Foto da terapeuta Luciana Mamede">
+                </div>
+
+                <div class="sobre-texto fade-in">
+                    <p class="subtitulo">TERAPEUTA | PSICANALISTA | MENTORA</p>
+                    <h2>Luciana Mamede</h2>
+
+                    <p>
+                        Minha missão é ajudar pessoas a olharem para suas histórias, não como uma sentença, mas como um ponto de partida para uma nova vida, com mais sentido e propósito.
+                    </p>
+
+                    <p>
+                        Através da escuta psicanalítica, crio um espaço seguro e confidencial para que você possa explorar suas dores, medos e desejos mais profundos.
+                    </p>
+
+                    <p>
+                        Acredito que a cura vem quando nos permitimos ser vistos em nossa totalidade. Juntos, vamos trilhar um caminho para ressignificar o passado, fortalecer sua autoestima e despertar o poder que já existe dentro de você.
+                    </p>
+
+                    <a href="contato.html" class="cta-button" style="margin-top: 20px;">
+                        Quero agendar meu horário
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // fade-in
+        const fadeInElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.2 });
+        fadeInElements.forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
